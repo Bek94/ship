@@ -1,0 +1,4 @@
+{
+  "$comment": "Source of truth for every product. status: idea | building | live | paused | killed. Add entries with scripts/new-product.mjs.",
+  "products": []
+}
