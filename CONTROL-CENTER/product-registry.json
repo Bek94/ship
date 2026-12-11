@@ -1,4 +1,32 @@
 {
   "$comment": "Source of truth for every product. status: idea | building | live | paused | killed. Add entries with scripts/new-product.mjs.",
-  "products": []
+  "products": [
+    {
+      "id": "app-001",
+      "slug": "containslabel",
+      "name": "ContainsLabel",
+      "status": "building",
+      "started": "2026-12-11",
+      "launched": null,
+      "repo": "Bek94/ship (PRODUCTS/app-001-containslabel, move to own repo at launch)",
+      "url": "https://containslabel.com (not live yet)",
+      "pricing": [
+        {
+          "plan": "free",
+          "price": "$0",
+          "limit": "5 saved items, watermark"
+        },
+        {
+          "plan": "pro",
+          "price": "$19/month"
+        },
+        {
+          "plan": "pro_yearly",
+          "price": "$149/year"
+        }
+      ],
+      "platform": "web",
+      "notes": "Allergen 'Contains:' labels for NY grab-and-go food (NY AGM \u00a7199-g / PHL \u00a71357, in force 2026-11-12). Target: NY delis, bakeries, caf\u00e9s."
+    }
+  ]
 }
