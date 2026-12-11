@@ -10,5 +10,11 @@
     { "pattern": "containslabel.com", "custom_domain": true },
     { "pattern": "www.containslabel.com", "custom_domain": true }
   ],
-  "vars": { "NEXT_PUBLIC_SITE_URL": "https://containslabel.com" }
+  // Non-secret config. Secrets (SUPABASE_SECRET_KEY, STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET) live in the
+  // Cloudflare dashboard. Every deploy replaces plain vars with this list, so keep these here.
+  "vars": {
+    "NEXT_PUBLIC_SITE_URL": "https://containslabel.com",
+    "STRIPE_PRICE_PRO_MONTHLY": "price_1UlcFH0hHstpt6NFpBJXsBaV", // Stripe TEST mode, $19/mo
+    "STRIPE_PRICE_PRO_YEARLY": "price_1UlcG70hHstpt6NFSAv3aCog" // Stripe TEST mode, $149/yr
+  }
 }
