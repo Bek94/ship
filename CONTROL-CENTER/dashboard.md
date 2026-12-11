@@ -7,8 +7,8 @@ _Updated every Sunday review. Source: `product-registry.json` + `revenue-tracker
 
 | ID | Product | Status | URL | Pricing | MRR | Users (7d) | Next action |
 |---|---|---|---|---|---|---|---|
-| app-001 | ContainsLabel | building | – | $19/mo, $149/yr | $0 | – | Bek: approve launch setup (see brief) |
+| app-001 | ContainsLabel | building | – | $19/mo, $149/yr | $0 | – | Bek: create accounts (see brief) |
 
 ## Pending approvals for Bek
 
-- app-001 launch: domain, Vercel Pro (commercial use), Stripe live mode. See PRODUCTS/app-001-containslabel.md.
+- app-001: approved (domain, Supabase/Stripe, Stripe live). Waiting on Bek to create the Cloudflare, Supabase and Stripe accounts. Hosting: Cloudflare Workers free.

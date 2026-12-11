@@ -28,12 +28,16 @@ sheets or 2x1 / 2x2 thermal rolls straight from the browser.
 - QR allergen menu page, POS integrations, multi-location, UK Natasha's Law (full ingredient lists), Spanish labels
 - AI ingredient parsing (keyword suggestions are free and good enough for v1)
 
-## Launch checklist (needs Bek)
-1. Supabase project (free tier): run `supabase/migrations/0001_init.sql` then `0002_items.sql`, enable email magic link.
-2. Stripe: two prices (Pro $19/mo, Pro yearly $149/yr) in **test mode**, webhook to `/api/webhooks/stripe`.
-3. Vercel: Hobby plan is non-commercial only, so a paid product needs **Pro ($20/mo)** — Bek approves.
-4. Domain, e.g. containslabel.com (~$12/yr) — Bek approves.
-5. Switch Stripe to live — Bek approves.
+## Launch checklist
+Bek approved (2026-12-11): Supabase + Stripe test setup, a domain (~$12/yr), Stripe live. Vercel Pro rejected as too
+expensive, so hosting is **Cloudflare Workers free plan** (commercial use allowed, 100k requests/day; app is 1.7 MiB of 3 MiB).
+
+1. Bek: Cloudflare account (free) and buy the domain in Cloudflare Registrar (sold at cost, ~$10–11/yr for .com).
+2. Bek: Supabase project (free): run `0001_init.sql` then `0002_items.sql`, enable email sign-in, set Site URL + redirect URLs.
+3. Bek: Stripe account, test mode: products Pro $19/mo and Pro yearly $149/yr, webhook to `/api/webhooks/stripe`.
+4. Cloudflare → Workers & Pages → import the GitHub repo (root `PRODUCTS/app-001-containslabel`), add env vars, attach the domain.
+5. Test sign-up, item save, print, checkout end to end in test mode.
+6. Switch Stripe to live (approved) once step 5 passes.
 
 ## Launch channels (free)
 - SEO: `/ny-allergen-labeling-law` guide targets "new york allergen labeling law", "NY allergen label requirements"

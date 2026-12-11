@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import type Stripe from "stripe";
+import Stripe from "stripe";
 import { trackServer } from "@/lib/analytics-server";
 import { addCredits } from "@/lib/credits";
 import { requireEnv } from "@/lib/env";
@@ -18,7 +18,13 @@ export async function POST(request: Request) {
 
   let event: Stripe.Event;
   try {
-    event = getStripe().webhooks.constructEvent(payload, signature ?? "", requireEnv("STRIPE_WEBHOOK_SECRET"));
+    event = await getStripe().webhooks.constructEventAsync(
+      payload,
+      signature ?? "",
+      requireEnv("STRIPE_WEBHOOK_SECRET"),
+      undefined,
+      Stripe.createSubtleCryptoProvider(), // Web Crypto: works on Cloudflare Workers and Node
+    );
   } catch (err) {
     console.error("[stripe] bad signature", err);
     return NextResponse.json({ error: "invalid signature" }, { status: 400 });

@@ -39,9 +39,19 @@ How billing state is stored: `profiles.plan` + `profiles.subscription_status` fo
 - Server: `trackServer("purchase", {...}, userId)`. Purchases and cancellations are already tracked by the webhook.
 - Everything lands in the Supabase `events` table. Weekly queries are at the bottom of the migration.
 
-## Deploy (Vercel, Hobby is free)
+## Deploy (Cloudflare Workers, free plan allows commercial use)
 
-Import the repo in Vercel, add every var from `.env.example` (with `NEXT_PUBLIC_SITE_URL` set to the real URL), deploy. `vercel.json` is already set. Custom domains cost money: ask Bek first.
+Hosted on Cloudflare Workers via the OpenNext adapter instead of Vercel (Vercel Hobby is non-commercial; Pro is $20/mo).
+Free plan: 100,000 requests/day, 3 MiB worker (this app is ~1.7 MiB gzipped).
+
+- Local preview of the real Workers build: `npm run preview`
+- Deploy from your machine: `npx wrangler login`, then `npm run deploy`
+- Or connect the GitHub repo in Cloudflare → Workers & Pages → Create → Import a repository, with
+  root directory `PRODUCTS/app-001-containslabel`, build command `npx opennextjs-cloudflare build`,
+  deploy command `npx opennextjs-cloudflare deploy`.
+- Env vars: `NEXT_PUBLIC_*` must be set as **build** variables (they're baked in at build time).
+  The secrets (`SUPABASE_SECRET_KEY`, `STRIPE_*`) go in Worker → Settings → Variables and Secrets.
+- Cache Components are turned off in `next.config.ts`: OpenNext doesn't fully support them yet (pages hung with them on).
 
 ## Map
 
