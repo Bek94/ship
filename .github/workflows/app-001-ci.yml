@@ -1,0 +1,25 @@
+name: app-001 ContainsLabel CI
+
+on:
+  pull_request:
+    paths: ["PRODUCTS/app-001-containslabel/**", ".github/workflows/app-001-ci.yml"]
+  push:
+    branches: [main]
+    paths: ["PRODUCTS/app-001-containslabel/**"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: PRODUCTS/app-001-containslabel
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: PRODUCTS/app-001-containslabel/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build

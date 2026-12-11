@@ -1,0 +1,25 @@
+name: APP-TEMPLATE CI
+
+on:
+  pull_request:
+    paths: ["APP-TEMPLATE/**", ".github/workflows/template-ci.yml"]
+  push:
+    branches: [main]
+    paths: ["APP-TEMPLATE/**"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: APP-TEMPLATE
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: APP-TEMPLATE/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
