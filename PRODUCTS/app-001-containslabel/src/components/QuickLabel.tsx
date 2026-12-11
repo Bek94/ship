@@ -83,7 +83,7 @@ export function QuickLabel() {
       </div>
       <div className="max-h-[36rem] overflow-auto rounded-xl bg-gray-100 p-4 dark:bg-gray-900">
         <div className="origin-top-left scale-[0.5]" style={{ width: "fit-content" }}>
-          <LabelSheet items={items} format={format} options={{ watermark: true }} />
+          <LabelSheet items={items} format={format} options={{ watermark: true, showIngredients: true }} />
         </div>
       </div>
     </div>

@@ -6,6 +6,16 @@ const PROTECTED = ["/dashboard"];
 
 /** Refreshes the Supabase session cookie and guards protected routes. */
 export async function updateSession(request: NextRequest) {
+  // Supabase falls back to the Site URL (our home page) when the email link's redirect isn't on its
+  // allow list, leaving "?code=..." on a page that ignores it. Send any such code to the callback.
+  const { pathname: path, searchParams } = request.nextUrl;
+  if (searchParams.has("code") && !path.startsWith("/auth/") && !path.startsWith("/api/")) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/auth/callback";
+    url.search = `?code=${encodeURIComponent(searchParams.get("code")!)}&next=${encodeURIComponent(searchParams.get("next") ?? "/dashboard")}`;
+    return NextResponse.redirect(url);
+  }
+
   let response = NextResponse.next({ request });
   if (!isSupabaseConfigured) return response;
 
