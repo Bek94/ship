@@ -5,7 +5,9 @@ import { track } from "@/lib/analytics";
 import { createClient } from "@/lib/supabase/client";
 
 export function LoginForm() {
-  const next = useSearchParams().get("next") ?? "/dashboard";
+  const params = useSearchParams();
+  const next = params.get("next") ?? "/dashboard";
+  const linkFailed = params.get("error") === "auth";
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState("");
@@ -28,6 +30,12 @@ export function LoginForm() {
 
   return (
     <form onSubmit={onSubmit} className="space-y-4">
+      {linkFailed && (
+        <p className="rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+          That sign-in link didn&apos;t work. Links expire after an hour and must be opened in the same browser you
+          requested them from. Send yourself a new one below.
+        </p>
+      )}
       <input
         type="email"
         required
