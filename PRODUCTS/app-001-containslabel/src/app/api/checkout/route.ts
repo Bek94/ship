@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
-import { getOrCreateCustomer } from "@/lib/billing";
+import { getOrCreateCustomer, getProfile } from "@/lib/billing";
 import { siteUrl } from "@/lib/env";
 import { getStripe } from "@/lib/stripe";
 import { getUser } from "@/lib/supabase/server";
-import { getPlan } from "@/config/product";
+import { getPlan, hasPaidAccess } from "@/config/product";
 
 // POST form field `plan` (a plan id from src/config/product.ts). Redirects to Stripe Checkout.
 export async function POST(request: Request) {
@@ -14,6 +14,10 @@ export async function POST(request: Request) {
 
   const user = await getUser().catch(() => null);
   if (!user) return NextResponse.redirect(`${siteUrl}/login?next=${encodeURIComponent("/#pricing")}`, 303);
+
+  // Already subscribed: never start a second subscription. Send them to their dashboard instead.
+  const profile = await getProfile(user.id);
+  if (profile && hasPaidAccess(profile)) return NextResponse.redirect(`${siteUrl}/dashboard?already=pro`, 303);
 
   const customer = await getOrCreateCustomer(user.id, user.email);
   const metadata = { user_id: user.id, plan_id: plan.id };
