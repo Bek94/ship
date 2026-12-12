@@ -80,3 +80,10 @@ alter table public.events enable row level security;
 -- Handy views for the weekly review (run in SQL editor):
 --   select name, count(*) from events where created_at > now() - interval '7 days' group by 1 order by 2 desc;
 --   select date_trunc('day', created_at) d, count(distinct coalesce(user_id::text, anon_id)) from events group by 1 order by 1;
+
+-- New Supabase projects don't auto-grant table access to the API roles. RLS still limits rows.
+-- Add grants for any table you create in a later migration too.
+grant usage on schema public to anon, authenticated, service_role;
+grant all on all tables in schema public to service_role;
+grant all on all sequences in schema public to service_role;
+grant select on public.profiles to authenticated;
